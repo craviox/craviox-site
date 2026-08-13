@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cravioX | Digital Creative Studio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #050505;
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #888;
+        }
+        .nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #888;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 8%;
+        }
+
+        .tag {
+            color: #888;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(50px, 12vw, 120px);
+            line-height: 0.9;
+            letter-spacing: -5px;
+            max-width: 900px;
+        }
+
+        .hero p {
+            margin-top: 30px;
+            max-width: 550px;
+            color: #aaa;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 25px;
+            border: 1px solid #fff;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .btn.primary {
+            background: #fff;
+            color: #000;
+        }
+
+        section {
+            padding: 90px 8%;
+            border-top: 1px solid #222;
+        }
+
+        .section-title {
+            font-size: 45px;
+            margin-bottom: 45px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .service {
+            border: 1px solid #222;
+            padding: 30px;
+            min-height: 180px;
+        }
+
+        .service h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service p {
+            color: #888;
+            line-height: 1.5;
+        }
+        .service-number {
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+        }
+
+        .arrow {
+            margin-top: 25px;
+            font-size: 24px;
+            color: #fff;
+        }
+        #work {
+    overflow: hidden;
+}
+
+.work-top {
+    margin-bottom: 60px;
+}
+
+.work-top span {
+    color: #777;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.work-top h2 {
+    font-size: clamp(50px, 10vw, 100px);
+    line-height: 0.9;
+    letter-spacing: -4px;
+    margin-top: 20px;
+}
+
+.work-top h2 span {
+    color: #555;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.work-card {
+    border: 1px solid #222;
+    overflow: hidden;
+}
+
+.work-placeholder {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    color: #555;
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.work-info {
+    padding: 22px;
+}
+
+.work-info h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.work-info span {
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+#why {
+    overflow: hidden;
+}
+
+.why-top {
+    margin-bottom: 60px;
+}
+
+.why-top span {
+    color: #777;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.why-top h2 {
+    font-size: clamp(50px, 10vw, 100px);
+    line-height: 0.9;
+    letter-spacing: -4px;
+    margin-top: 20px;
+}
+
+.why-top h2 span {
+    color: #555;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.why-item {
+    border: 1px solid #222;
+    padding: 30px;
+    min-height: 250px;
+}
+
+.why-icon {
+    color: #555;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+}
+
+.why-item h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.why-item p {
+    color: #888;
+    line-height: 1.6;
+}
+#founders {
+    overflow: hidden;
+}
+
+.founders-top {
+    margin-bottom: 60px;
+}
+
+.founders-top span {
+    color: #777;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.founders-top h2 {
+    font-size: clamp(50px, 10vw, 100px);
+    line-height: 0.9;
+    letter-spacing: -4px;
+    margin-top: 20px;
+}
+
+.founders-top h2 span {
+    color: #555;
+}
+
+.founders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.founder {
+    border: 1px solid #222;
+    padding: 35px;
+    min-height: 250px;
+}
+
+.founder-number {
+    color: #555;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 70px;
+}
+
+.founder h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+.founder h3 a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.founder h3 a:hover {
+    color: #888;
+}
+
+.founder p {
+    color: #777;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .founders-grid {
+        grid-template-columns: 1fr;
+    }
+}
+         
+         .service-top {
+            margin-bottom: 60px;
+        }
+
+         .service-top span {
+            color: #777;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+/* ...rest of the new CSS... */
+
+        .contact {
+            text-align: center;
+        }
+        .contact {
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+.contact-label {
+    color: #777;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.contact h2 {
+    font-size: clamp(55px, 12vw, 120px);
+    line-height: 0.85;
+    letter-spacing: -5px;
+}
+
+.contact h2 span {
+    color: #555;
+}
+
+.contact p {
+    max-width: 500px;
+    margin: 35px auto;
+    color: #888;
+    line-height: 1.6;
+}
+
+        .contact p {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        footer {
+    padding: 70px 8% 30px;
+    border-top: 1px solid #222;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: #888;
+}
+
+footer p {
+    color: #666;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    line-height: 1.5;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.footer-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.copyright {
+    color: #444;
+    font-size: 12px;
+}
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 20px 6%;
+            }
+  
+.contact .btn {
+    display: block;
+    width: fit-content;
+    margin: 10px auto;
+}
+            .hero {
+                padding: 50px 6%;
+            }
+
+            h1 {
+                letter-spacing: -3px;
+            }
+
+            section {
+                padding: 70px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">cravio<span>X</span></div>
+
+    <div class="nav-links">
+        <a href="#services">SERVICES</a>
+        <a href="#work">WORK</a>
+        <a href="#why">WHY US</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+</nav>
+
+    <main>
+
+        <div class="hero">
+            <div class="tag">DIGITAL CREATIVE STUDIO</div>
+
+            <h1>WE CREATE.<br>YOU STAND OUT.</h1>
+
+            <p>
+                We create powerful reels, video edits and digital content
+                that help people and brands stand out online.
+            </p>
+
+            <div class="buttons">
+                <a class="btn primary"
+                   href="https://wa.me/917795078043?text=Hi%20cravioX!%20I%27m%20interested%20in%20your%20services.%20I%27d%20like%20to%20discuss%20a%20project.">
+                   START A PROJECT →
+                </a>
+
+                <a class="btn" href="#services">
+                    OUR SERVICES
+                </a>
+            </div>
+        </div>
+
+<section id="services">
+
+    <div class="service-top">
+        <span>01 — SERVICES</span>
+        <h2>WHAT WE<br><span>CREATE.</span></h2>
+    </div>
+
+    <div class="services">
+
+        <div class="service">
+            <div class="service-number">01</div>
+            <h3>🎬Video Editing</h3>
+            <p>
+                Reels, cinematic edits, transitions and
+                short-form content built for attention.
+            </p>
+            <div class="arrow">↗</div>
+        </div>
+
+        <div class="service">
+            <div class="service-number">02</div>
+            <h3>📱Social Content</h3>
+            <p>
+                Scroll-stopping content designed to
+                make your social presence stronger.
+            </p>
+            <div class="arrow">↗</div>
+        </div>
+
+        <div class="service">
+            <div class="service-number">03</div>
+            <h3>🎥Video Production</h3>
+            <p>
+                Shoots and visual production for creators,
+                businesses and public figures.
+            </p>
+            <div class="arrow">↗</div>
+        </div>
+
+        <div class="service">
+            <div class="service-number">04</div>
+            <h3>🖼️Visual Design</h3>
+            <p>
+                Posters, thumbnails and digital creatives
+                made to match your identity.
+            </p>
+            <div class="arrow">↗</div>
+        </div>
+
+    </div>
+
+</section>
+<section id="work">
+
+    <div class="work-top">
+        <span>02 — OUR WORK</span>
+        <h2>BUILT TO<br><span>STAND OUT.</span></h2>
+    </div>
+
+    <div class="work-grid">
+
+        <div class="work-card">
+            <div class="work-placeholder">
+                REEL
+            </div>
+            <div class="work-info">
+                <h3>Social Media Edit</h3>
+                <span>VIDEO EDITING</span>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <div class="work-placeholder">
+                VIDEO
+            </div>
+            <div class="work-info">
+                <h3>Cinematic Edit</h3>
+                <span>VIDEO PRODUCTION</span>
+            </div>
+        </div>
+
+        <div class="work-card">
+            <div class="work-placeholder">
+                DESIGN
+            </div>
+            <div class="work-info">
+                <h3>Creative Campaign</h3>
+                <span>VISUAL DESIGN</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<section id="why">
+
+    <div class="why-top">
+        <span>03 — WHY CRAVIOX</span>
+        <h2>CONTENT THAT<br><span>MOVES.</span></h2>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-item">
+            <div class="why-icon">01</div>
+            <h3>FAST</h3>
+            <p>
+                Quick communication and efficient
+                delivery without compromising quality.
+            </p>
+        </div>
+
+        <div class="why-item">
+            <div class="why-icon">02</div>
+            <h3>CREATIVE</h3>
+            <p>
+                Fresh visual ideas designed to make
+                your content stand out.
+            </p>
+        </div>
+
+        <div class="why-item">
+            <div class="why-icon">03</div>
+            <h3>FOCUSED</h3>
+            <p>
+                Content built specifically for today's
+                fast-moving social media.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+<section id="founders">
+
+    <div class="founders-top">
+        <span>04 — FOUNDERS</span>
+        <h2>BUILT<br><span>TOGETHER.</span></h2>
+    </div>
+
+    <div class="founders-grid">
+
+ <div class="founder">
+    <div class="founder-number">01</div>
+    <h3>
+        <a href="https://instagram.com/_abaz04_" target="_blank">
+            ABAZ
+        </a>
+    </h3>
+    <p>Founder</p>
+</div>
+
+<div class="founder">
+    <div class="founder-number">02</div>
+    <h3>
+        <a href="https://instagram.com/nanjeshh.gowdaa07" target="_blank">
+            NANJESH
+        </a>
+    </h3>
+    <p>Co-Founder</p>
+</div>
+
+    </div>
+
+</section>
+<section id="contact" class="contact">
+
+    <div class="contact-label">05 — START A PROJECT</div>
+
+    <h2>HAVE AN<br><span>IDEA?</span></h2>
+
+    <p>
+        Tell us what you need. We'll turn your idea
+        into content that gets noticed.
+    </p>
+
+    <a class="btn primary"
+       href="https://wa.me/917795078043?text=Hi%20cravioX!%20I%27m%20interested%20in%20your%20services.%20I%27d%20like%20to%20discuss%20a%20project.">
+        CHAT ON WHATSAPP →
+    </a>
+    <a class="btn"
+   href="https://instagram.com/cravioxmedia"
+   target="_blank">
+    FOLLOW ON INSTAGRAM →
+</a>
+
+</section>
+
+    </main>
+
+<footer>
+
+    <div class="footer-logo">cravio<span>X</span></div>
+
+    <p>
+        Digital creative studio for brands,
+        creators & public figures.
+    </p>
+
+    <div class="footer-links">
+        <a href="https://instagram.com/cravioxmedia" target="_blank">
+            Instagram
+        </a>
+
+        <a href="mailto:cravioxstudio@gmail.com">
+            Email
+        </a>
+    </div>
+
+    <div class="copyright">
+        © 2026 cravioX. All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+  </html>
